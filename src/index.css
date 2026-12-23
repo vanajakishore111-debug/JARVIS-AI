@@ -1,0 +1,120 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: "Chakra Petch", "Noto Sans Tamil", sans-serif;
+    --font-body: "Plus Jakarta Sans", "Noto Sans Tamil", sans-serif;
+    --font-mono: "IBM Plex Mono", monospace;
+    --jarvis-bg: #000000;
+    --jarvis-surface: #040912;
+    --jarvis-surface-elevated: #081221;
+    --jarvis-electric: #00d4ff;
+    --jarvis-deep-blue: #0066ff;
+  }
+
+  html,
+  body,
+  #root {
+    background-color: #000000;
+    color: #e2e8f0;
+    font-family: var(--font-body);
+    min-height: 100%;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.jarvis-void-bg {
+  background-color: #000000;
+  background-image:
+    radial-gradient(circle at 50% 48%, rgba(0, 148, 255, 0.14) 0%, rgba(0, 82, 180, 0.06) 28%, rgba(0, 0, 0, 0) 60%),
+    radial-gradient(circle at 50% 50%, rgba(0, 212, 255, 0.05) 0%, transparent 45%);
+}
+
+.jarvis-hud-scanline {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 212, 255, 0.015) 0px,
+    rgba(0, 212, 255, 0.015) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+.jarvis-core-text-glow {
+  text-shadow:
+    0 0 18px rgba(0, 212, 255, 0.72),
+    0 0 36px rgba(0, 140, 255, 0.38);
+}
+
+@keyframes jarvisFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.jarvis-fade-in {
+  animation: jarvisFadeIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes jarvisBarPulse {
+  0%,
+  100% {
+    transform: scaleY(0.32);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.jarvis-eq-bar {
+  transform-origin: center bottom;
+  animation: jarvisBarPulse 0.72s ease-in-out infinite;
+}
+
+/* Minimal dark scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 212, 255, 0.22);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 212, 255, 0.42);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse,
+  .animate-spin,
+  .animate-bounce,
+  .jarvis-fade-in {
+    animation: none !important;
+  }
+}

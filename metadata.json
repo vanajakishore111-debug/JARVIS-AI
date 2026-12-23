@@ -1,0 +1,6 @@
+{
+  "name": "JARVIS Personal Voice Assistant",
+  "description": "Hands-free bilingual English and Tamil personal voice assistant with speaker verification, PIN security, glowing audio visualizer, AI chat, and study assistant.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
