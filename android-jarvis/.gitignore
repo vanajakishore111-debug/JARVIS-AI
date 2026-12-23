@@ -1,0 +1,19 @@
+# Local secrets & SDK paths — NEVER commit local.properties
+local.properties
+*.jks
+*.keystore
+keystore.properties
+
+# Gradle & Android Studio
+.gradle/
+build/
+app/build/
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.log
+.DS_Store
